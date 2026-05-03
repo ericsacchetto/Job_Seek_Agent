@@ -1,0 +1,93 @@
+# Environment variables & secrets
+.env
+.env.local
+.env.*.local
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+pip-wheel-metadata/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Virtual environments
+venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+.venv
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Testing & coverage
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+
+# Project-specific - sensitive files
+input/cv/*
+!input/cv/.gitkeep
+config/config.yaml
+config/config.*.yaml
+!config/config.example.yaml
+
+# Credentials, API keys, sensitive data
+*.key
+*.pem
+credentials.json
+secrets.json
+
+# Logs
+*.log
+job_seek_agent.log
+
+# Cache with potentially sensitive data
+output/llm_cache.json
+.cache/
+*.cache
+
+# Output files (keep folder structure)
+output/raw_jobs*.json
+output/job_report*.md
+
+# Node (if used)
+node_modules/
+npm-debug.log
+
+# IDE settings with potential secrets
+.vscode/settings.json
+.idea/runConfigurations/
+*.cache
+.cache/
+
+# Node (if used)
+node_modules/
+npm-debug.log

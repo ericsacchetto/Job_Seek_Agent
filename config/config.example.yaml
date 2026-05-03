@@ -1,0 +1,73 @@
+# Job Seek Agent Configuration Example
+# Copy this file to config.yaml and customize the values for your setup
+
+# Job Search Settings
+search:
+  url: "https://nz.seek.com/"  # Target job board URL
+  default_pages: 1  # Number of pages to scrape
+  default_window: "14"  # Options: 1-31 (days), 24h, week, month
+  keywords: '"senior developer"'  # Job search keywords (use quotes for phrases)
+  location: "in-All-Auckland"  # Location filter
+  job_type: "Full-time"  # Job type: Full-time, Part-time, Contract, etc.
+  
+# Scraping Settings
+scraping:
+  request_delay: 2  # Seconds between requests (be respectful to servers)
+  timeout: 30  # Seconds for page load
+  headless: true  # Run browser in headless mode (no GUI)
+  verify_ssl: true  # Verify SSL certificates
+
+# CV Parsing Settings
+cv:
+  input_folder: "input/cv/"  # Folder containing your CV file(s)
+  supported_formats:
+    - ".pdf"
+    - ".docx"
+    - ".doc"
+
+# Job Matching Analysis Settings
+analysis:
+  match_score_threshold: 85  # Only show jobs with score >= this value (0-100)
+  batch_size: 5  # Number of jobs to analyze in parallel
+  include_recommendations: true  # Include top recommendations in report
+  salary_expectation: 100000  # Your expected salary (informational)
+  max_description_length: 3000  # Max characters of job description sent to LLM
+  
+# LLM Provider Settings
+llm:
+  provider: "anthropic"  # Options: gemini, anthropic, openai, ollama
+  model: "claude-3-5-sonnet-20241022"  # Model to use for analysis
+  
+  # Alternative providers (uncomment to use):
+  # provider: "gemini"
+  # model: "gemini-2.0-flash"  # Google Gemini (free tier available)
+  
+  # provider: "openai"
+  # model: "gpt-4-turbo"  # OpenAI GPT-4
+  
+  # provider: "ollama"
+  # model: "mistral"  # Local Ollama model
+  
+  temperature: 0.7  # Creativity level (0=deterministic, 1=creative)
+  max_tokens: 1024  # Max response length from LLM
+  
+  # Ollama settings (only used when provider is "ollama")
+  ollama_base_url: "http://localhost:11434"
+
+# Output Settings
+output:
+  folder: "output/"  # Directory for generated reports
+  format: "markdown"  # Report format
+  include_raw_jobs: true  # Save raw job data as JSON
+
+# Logging Configuration
+logging:
+  level: "INFO"  # DEBUG, INFO, WARNING, ERROR, CRITICAL
+  file: "job_seek_agent.log"  # Log file path
+  console: true  # Also log to console
+
+# API Settings
+api:
+  request_timeout: 30  # Seconds before request times out
+  max_retries: 3  # Number of retry attempts on failure
+  retry_delay: 5  # Seconds between retries
