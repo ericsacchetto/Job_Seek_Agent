@@ -4,13 +4,13 @@
 ![Python](https://img.shields.io/badge/python-3.9+-blue.svg)
 ![Status](https://img.shields.io/badge/status-Core_Implementation_Complete-success.svg)
 
-An AI-powered agent that automatically searches for jobs on seek.com (NZ), analyzes them against your CV using Claude AI, and generates a comprehensive markdown report with job recommendations.
+An AI-powered agent that automatically searches for jobs on seek.com (NZ), analyzes them against your CV using AI, and generates a comprehensive markdown report with job recommendations.
 
 ## Features
 
 - 🔍 **Automated Job Scraping** - Browser automation using Playwright to scrape jobs from seek.com
 - 📄 **CV Parsing** - Supports PDF and Word documents, auto-discovered from `input/cv/` folder
-- 🤖 **AI-Powered Matching** - Uses Claude AI to analyze job-to-CV compatibility
+- 🤖 **AI-Powered Matching** - Uses AI (Claude, GPT-4, Gemini, or local Ollama) to analyze job-to-CV compatibility
 - 📊 **Match Scoring** - Comprehensive 0-100 score with breakdown of:
   - Skills match percentage
   - Experience level alignment
@@ -106,30 +106,71 @@ Edit `config.yaml` to customize:
 - Output paths
 - API settings
 
-## API Keys
+## API Keys & LLM Configuration
 
-### Google Gemini (Recommended - Free Tier Available)
+### Option 1: Ollama (Recommended - Free, Local, No API Key)
+
+Run models locally without any API keys or internet connection required.
+
+1. Install Ollama from [ollama.ai](https://ollama.ai)
+2. Start Ollama server:
+```bash
+ollama serve
+```
+3. Pull a model (e.g., Mistral):
+```bash
+ollama pull mistral
+```
+4. Update `config/config.yaml`:
+```yaml
+llm:
+  provider: "ollama"
+  model: "mistral"
+  ollama_base_url: "http://localhost:11434"
+```
+
+**Available Ollama models**: mistral, dolphin-mixtral, llama2, neural-chat, etc.
+
+### Option 2: Google Gemini (Free Tier Available)
 
 1. Get your API key from [makersuite.google.com/app/apikey](https://makersuite.google.com/app/apikey)
 2. Add to `.env`:
 ```
 GEMINI_API_KEY=your_key_here
 ```
+3. Update `config/config.yaml`:
+```yaml
+llm:
+  provider: "gemini"
+  model: "gemini-2.0-flash"
+```
 
-### Anthropic Claude (Alternative)
+### Option 3: Anthropic Claude
 
 1. Get your API key from [console.anthropic.com](https://console.anthropic.com)
 2. Add to `.env`:
 ```
 ANTHROPIC_API_KEY=your_key_here
 ```
+3. Update `config/config.yaml`:
+```yaml
+llm:
+  provider: "anthropic"
+  model: "claude-3-5-sonnet-20241022"
+```
 
-### OpenAI (Alternative)
+### Option 4: OpenAI
 
 1. Get your API key from [platform.openai.com](https://platform.openai.com)
 2. Add to `.env`:
 ```
 OPENAI_API_KEY=your_key_here
+```
+3. Update `config/config.yaml`:
+```yaml
+llm:
+  provider: "openai"
+  model: "gpt-4-turbo"
 ```
 
 ## Report Output
@@ -195,14 +236,24 @@ playwright install chromium
 ### API errors
 Check your `.env` file and verify your API key is valid and has sufficient credits/quota.
 
+## Deployment
+
+### Scheduled Execution (Windows Task Scheduler)
+
+For automated daily job searches, see [DEPLOYMENT_GUIDE.md](DEPLOYMENT_GUIDE.md) for step-by-step instructions on:
+- Configuring Ollama for scheduled runs
+- Setting up Windows Task Scheduler
+- Monitoring logs and troubleshooting
+
 ## Future Enhancements
 
 - Email report delivery
-- Scheduled job searches
+- Scheduled job searches (Windows Task Scheduler, cron jobs)
 - Database persistence for historical analysis
 - Web UI for easier interaction
 - Job comparison tool
 - Resume optimization suggestions
+- Support for additional job boards
 
 ## License
 
